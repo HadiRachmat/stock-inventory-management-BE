@@ -11,7 +11,9 @@ export interface CategoryProps {
   updatedAt: Date;
 }
 
-export type CreateCategoryProps = Pick<
-  CategoryProps,
-  'name' | 'description'
+export type CreateCategoryProps = Pick<CategoryProps, 'name' | 'description'>;
+
+export type CategoryFilter = Partial<
+  Pick<CategoryProps, 'name' | 'description'>
 >;
+

@@ -4,9 +4,9 @@ import { DescriptionVo } from '../../domain/value-objects/description.vo.js';
 
 import type { Prisma } from '../../../../../generated/prisma/client.js';
 
-type CategorRecord = Prisma.CategoryGetPayload<{}>;
+type CategoryRecord = Prisma.CategoryGetPayload<{}>;
 
-export const toCategoryEntity = (record: CategorRecord): CategoryEntity => {
+export const toCategoryEntity = (record: CategoryRecord): CategoryEntity => {
   return CategoryEntity.reconstitute({
     id: record.id,
     name: NameVo.create(record.name),
@@ -14,4 +14,10 @@ export const toCategoryEntity = (record: CategorRecord): CategoryEntity => {
     createdAt: record.createdAt,
     updatedAt: record.updatedAt,
   });
+};
+
+export const toCategoryEntities = (
+  record: CategoryRecord[],
+): CategoryEntity[] => {
+  return record.map(toCategoryEntity);
 };
