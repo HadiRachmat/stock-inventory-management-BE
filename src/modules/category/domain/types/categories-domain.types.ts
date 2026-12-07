@@ -17,3 +17,6 @@ export type CategoryFilter = Partial<
   Pick<CategoryProps, 'name' | 'description'>
 >;
 
+export type UpdateCategoryProps = Partial<
+  Pick<CategoryProps, 'name' | 'description'>
+>;

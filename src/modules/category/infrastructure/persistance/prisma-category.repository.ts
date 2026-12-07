@@ -4,12 +4,14 @@ import { CategoryRepository } from '../../domain/repositories/category.repositor
 import type {
   CreateCategoryProps,
   CategoryFilter,
+  UpdateCategoryProps,
 } from '../../domain/types/categories-domain.types.js';
 import type { CategoryEntity } from '../../domain/entities/categories.entity.js';
 import {
   toCategoryEntity,
   toCategoryEntities,
 } from '../mappers/category.persistance-mappers.js';
+import { Category } from '../../../../../generated/prisma/browser.js';
 
 @Injectable()
 export class PrismaCategoryRepository implements CategoryRepository {
@@ -44,5 +46,21 @@ export class PrismaCategoryRepository implements CategoryRepository {
       },
     });
     return request ? toCategoryEntity(request) : null;
+  }
+
+  async update(
+    id: number,
+    request: UpdateCategoryProps,
+  ): Promise<CategoryEntity> {
+    const updatedCategory = await this.prisma.category.update({
+      where: { id },
+      data: {
+        ...(request.name && { name: request.name.getValue() }),
+        ...(request.description && {
+          description: request.description.getValue(),
+        }),
+      },
+    });
+    return toCategoryEntity(updatedCategory);
   }
 }

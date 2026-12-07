@@ -9,3 +9,7 @@ export type CreateCategoryRequest = Pick<
   CategoryEntity,
   'name' | 'description'
 >;
+
+export type UpdateCategoryRequest = Partial<
+  Pick<CategoryEntity, 'name' | 'description'>
+>;
